@@ -319,11 +319,11 @@
       guirnalda.appendChild(li);
     }
 
-    // 2. Reloj de Cuenta Regresiva hacia el 1 de enero
+    // 2. Reloj de Cuenta Regresiva fijo hacia las 12:00 a.m. del 1 de enero de 2027
     function actualizarContador() {
       const ahora = new Date();
-      const anioSiguiente = ahora.getFullYear() + 1;
-      const fechaObjetivo = new Date(anioSiguiente, 0, 1, 0, 0, 0).getTime();
+      // Mes 0 es enero, día 1, hora 00:00:00
+      const fechaObjetivo = new Date(2027, 0, 1, 0, 0, 0).getTime();
       const diferencia = fechaObjetivo - ahora.getTime();
 
       if (diferencia <= 0) {
@@ -331,6 +331,8 @@
         document.getElementById('horas').innerText = '00';
         document.getElementById('minutos').innerText = '00';
         document.getElementById('segundos').innerText = '00';
+        document.querySelector('h1').innerText = '🎆 ¡Feliz Año Nuevo 2027! 🥂';
+        lanzarFuegoArtificial();
         return;
       }
 
@@ -343,7 +345,6 @@
       document.getElementById('horas').innerText = String(horas).padStart(2, '0');
       document.getElementById('minutos').innerText = String(minutos).padStart(2, '0');
       document.getElementById('segundos').innerText = String(segundos).padStart(2, '0');
-
     }
 
     setInterval(actualizarContador, 1000);
