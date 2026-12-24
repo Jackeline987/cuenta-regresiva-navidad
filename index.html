@@ -321,7 +321,7 @@
     function actualizarContador() {
       const ahora = new Date();
       // Mes 0 es enero, día 1, hora 00:00:00
-      const fechaObjetivo = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const fechaPrueba = Date.now() + 5000;
       const diferencia = fechaObjetivo - ahora.getTime();
 
       if (diferencia <= 0) {
