@@ -292,6 +292,7 @@
       <p class="texto-mensaje" id="mensaje-actual">
         "Que este nuevo año nos encuentre abrazados, llenos de salud, alegría y motivos para brindar juntos. ¡Feliz Año Nuevo!"
       </p>
+      <p id="contador-mensaje" style="font-size: 0.8rem; opacity: 0.7; margin: -6px 0 12px;">Mensaje 1 de 6</p>
       <div class="grupo-botones">
         <button class="btn-generar" onclick="nuevoMensaje()">🔄 Otro mensaje</button>
         <button class="btn-copiar" id="btn-copiar" onclick="copiarMensaje()">📋 Copiar texto</button>
@@ -369,13 +370,14 @@
 
     let indiceMensaje = 0;
 
-    function nuevoMensaje() {
+      function nuevoMensaje() {
       let nuevoIndice;
       do {
         nuevoIndice = Math.floor(Math.random() * mensajes.length);
       } while (nuevoIndice === indiceMensaje);
       indiceMensaje = nuevoIndice;
       document.getElementById('mensaje-actual').innerText = `"${mensajes[indiceMensaje]}"`;
+      document.getElementById('contador-mensaje').innerText = `Mensaje ${indiceMensaje + 1} de ${mensajes.length}`;
     }
 
     function copiarMensaje() {
