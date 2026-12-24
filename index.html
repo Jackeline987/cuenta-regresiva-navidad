@@ -318,6 +318,8 @@
     }
 
     // 2. Reloj de Cuenta Regresiva fijo hacia las 12:00 a.m. del 1 de enero de 2027
+    let anoNuevoCelebrado = false;
+
     function actualizarContador() {
       const ahora = new Date();
       // Mes 0 es enero, día 1, hora 00:00:00
@@ -329,8 +331,15 @@
         document.getElementById('horas').innerText = '00';
         document.getElementById('minutos').innerText = '00';
         document.getElementById('segundos').innerText = '00';
-        document.querySelector('h1').innerText = '🎆 ¡Feliz Año Nuevo 2027! 🥂';
-        lanzarFuegoArtificial();
+
+        if (!anoNuevoCelebrado) {
+          anoNuevoCelebrado = true;
+          document.querySelector('h1').innerText = '🎆 ¡Feliz Año Nuevo 2027! 🥂';
+          document.querySelector('.subtitulo').innerText = '¡Llegó el momento de brindar y celebrar en familia!';
+          lanzarMultiplesFuegos();
+          setTimeout(lanzarMultiplesFuegos, 1200);
+          setTimeout(lanzarMultiplesFuegos, 2400);
+        }
         return;
       }
 
