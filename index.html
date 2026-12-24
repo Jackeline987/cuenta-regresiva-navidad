@@ -461,8 +461,11 @@
       setTimeout(lanzarFuegoArtificial, 600);
     }
 
-    function animar() {
-      ctx.shadowBlur = 10;
+      function animar() {
+      ctx.clearRect(0, 0, ancho, alto);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
 
       ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
       ctx.beginPath();
