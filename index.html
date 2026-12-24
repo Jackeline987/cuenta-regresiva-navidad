@@ -429,12 +429,17 @@
     }));
 
     let particulas = [];
-    const coloresFuegos = ['#ff2a2a', '#2eff5b', '#ffffff', '#ffd700'];
+        const paletasFuegos = [
+      ['#FFD166', '#FFF3C4'], // Dorado champán + blanco cálido
+      ['#E63946', '#FFD166'], // Rojo rubí + dorado champán
+      ['#52B788', '#FFF3C4'], // Verde esmeralda claro + blanco cálido
+      ['#F4A261', '#FFF3C4']  // Ámbar suave + blanco cálido
+    ];
 
     function lanzarFuegoArtificial() {
       const x = Math.random() * (ancho * 0.8) + (ancho * 0.1);
       const y = Math.random() * (alto * 0.45) + (alto * 0.1);
-      const color = coloresFuegos[Math.floor(Math.random() * coloresFuegos.length)];
+      const paleta = paletasFuegos[Math.floor(Math.random() * paletasFuegos.length)];
 
       for (let i = 0; i < 45; i++) {
         const angulo = (Math.PI * 2 * i) / 45;
@@ -445,7 +450,7 @@
           vx: Math.cos(angulo) * velocidad,
           vy: Math.sin(angulo) * velocidad,
           alfa: 1,
-          color: color
+          color: paleta[i % paleta.length]
         });
       }
     }
@@ -485,11 +490,14 @@
         } else {
           ctx.globalAlpha = p.alfa;
           ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
           ctx.beginPath();
           ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
+      ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
 
       requestAnimationFrame(animar);
